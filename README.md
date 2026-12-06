@@ -116,3 +116,9 @@ Sources/Explofari/
 ## Wordmark font
 
 The home-page wordmark and the app icon use **Dirtyline 36Daysoftype 2022** by [Dirtyline Studio](https://dirtylinestudio.com) when it is installed on the Mac (Font Book or `~/Library/Fonts`), and fall back to SF Rounded otherwise. The font is deliberately **not included** in this repository or in the app. Its licence covers desktop and web use, while embedding it in an app needs a custom licence from Dirtyline Studio.
+
+## License
+
+2d.explofari is licensed under the [Apache License 2.0](LICENSE). Copyright 2026 2d-jack.
+
+The Dirtyline font and uBlock Origin Lite are separate works under their own licences; neither is covered by this licence.
