@@ -4,6 +4,40 @@ A native macOS browser built on Apple's WebKit, with a Liquid Glass interface, a
 
 ![2d.explofari](docs/screenshot.png)
 
+## Download & install
+
+> **Alpha:** 2d.explofari is in early alpha (**0.0.44k**). Expect rough edges, and please report bugs in [Issues](https://github.com/2d-jack/2d.explofari/issues).
+
+**Requirements:** a Mac with Apple Silicon (M1 or later) running **macOS 26** or later. The AI features also need Apple Intelligence turned on.
+
+1. Download **`2d.explofari-0.0.44k-macOS-arm64.zip`** from the [latest release](https://github.com/2d-jack/2d.explofari/releases/latest).
+2. Double-click the zip to unpack it, and drag **2d.explofari.app** into your **Applications** folder.
+3. Open it. The first time, macOS blocks it (see the next section for why), so continue with one of the two ways below.
+
+### Why macOS blocks it, and how to open it anyway
+
+macOS's Gatekeeper only opens apps downloaded from the internet straight away if they are **notarized**: signed with a paid Apple Developer ID and scanned by Apple. 2d.explofari is an independent open-source project. Its builds are ad-hoc signed but not notarized, because notarization requires a paid Apple Developer Program membership. So on first launch macOS shows a message like *"2d.explofari" Not Opened: Apple could not verify "2d.explofari" is free of malware*. It does not mean anything was found in the app; Apple simply hasn't checked it.
+
+Since macOS 15, the old trick of right-clicking the app and choosing **Open** no longer works. Use one of these instead:
+
+**Option A: System Settings (no Terminal)**
+1. Try to open **2d.explofari** once, and click **Done** when the warning appears.
+2. Open **System Settings → Privacy & Security** and scroll down to **Security**.
+3. Next to *"2d.explofari" was blocked to protect your Mac*, click **Open Anyway**, then confirm with your password or Touch ID.
+4. Click **Open** in the dialog that follows. macOS remembers this, so from then on the app opens normally.
+
+**Option B: Terminal (one command)**
+
+Remove the "downloaded from the internet" quarantine flag from the app:
+
+```bash
+xattr -dr com.apple.quarantine /Applications/2d.explofari.app
+```
+
+Then open the app as usual.
+
+**Only do this for apps you trust.** If you'd rather not, you can check the download against the SHA-256 checksum in the release notes (`shasum -a 256 2d.explofari-0.0.44k-macOS-arm64.zip`) or build the app yourself from this source code (below). An app you build on your own Mac isn't quarantined, so Gatekeeper doesn't block it.
+
 ## Reach and impact
 
 2d.explofari is a young project, built in the open from its first version, and it has no download numbers or dependents to report yet. What it offers is a combination that no existing browser has.
@@ -23,19 +57,9 @@ A native macOS browser built on Apple's WebKit, with a Liquid Glass interface, a
 
 **Who it's for:** Mac users who like the Arc/Dia way of working but want a WebKit browser that is private by default and open source. It is also for developers looking for a complete, modern example of WebKit + SwiftUI + Apple Intelligence in one app.
 
-## How the Claude subscription will be used
+## Build from source
 
-2d.explofari is developed by one person, and Claude Code has been part of building it from the start. A subscription would go straight into the project:
-
-- **Building features faster:** the next planned features are tab search, a reader mode, better password and passkey support, a Safari bookmarks and history importer, and keyboard-driven tab management.
-- **Quality and reliability:** adding a test suite for the filter-list converter, link rules and session restore. Profiling memory and energy use across many tabs. Fixing WebKit edge cases (pop-ups, downloads, permission prompts) as they are reported.
-- **Reviewing every change:** using Claude Code to review pull requests for correctness, privacy regressions (nothing may leave the device) and accessibility, so outside contributions can be merged with confidence.
-- **Documentation and onboarding:** keeping this README, the architecture notes and the code comments current. Writing a contributor guide so others can build and extend the browser.
-- **Issue triage:** reproducing and diagnosing bug reports quickly once people start using it, so they get a fast response.
-
-## Build & run
-
-Requires **macOS 26** or later. You only need the Xcode **Command Line Tools**, not the full Xcode app.
+Requires **macOS 26** or later on Apple Silicon. You only need the Xcode **Command Line Tools**, not the full Xcode app.
 
 ```bash
 ./build.sh install
