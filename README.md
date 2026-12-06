@@ -10,9 +10,11 @@
 
 You need a Mac with Apple Silicon (M1 or later) running macOS 26 or later. The AI features also need Apple Intelligence turned on.
 
-1. Download `2d.explofari-0.0.44k-macOS-arm64.zip` from the [Releases page](https://github.com/2d-jack/2d.explofari/releases).
-2. Double-click the zip to unpack it, then drag 2d.explofari.app into your Applications folder.
-3. Open it. macOS will block it the first time; the next section explains why and how to get past it.
+1. Download `2d.explofari-0.0.44k-macOS-arm64.dmg` from the [Releases page](https://github.com/2d-jack/2d.explofari/releases).
+2. Open the `.dmg`. In the window that appears, drag 2d.explofari onto the Applications folder, then eject the disk image.
+3. Open 2d.explofari from Applications. macOS will block it the first time; the next section explains why and how to get past it.
+
+The release also has a `.zip` with the same app, if you'd rather unzip it and move the app yourself. GitHub can't host a bare `.app`, because a Mac app is really a folder, so it always comes packed in one of these two.
 
 ### Why macOS blocks it, and how to open it anyway
 
@@ -36,7 +38,7 @@ xattr -dr com.apple.quarantine /Applications/2d.explofari.app
 
 Then open the app as usual.
 
-Only do this for apps you trust. You can check the zip against the SHA-256 checksum in the release notes (`shasum -a 256 2d.explofari-0.0.44k-macOS-arm64.zip`), or build the app yourself from source (see below). macOS doesn't quarantine an app you build on your own Mac, so Gatekeeper won't stop it.
+Only do this for apps you trust. You can check your download against the SHA-256 checksum in the release notes (`shasum -a 256 2d.explofari-0.0.44k-macOS-arm64.dmg`), or build the app yourself from source (see below). macOS doesn't quarantine an app you build on your own Mac, so Gatekeeper won't stop it.
 
 ## Screenshots
 
