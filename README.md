@@ -10,7 +10,7 @@ A native macOS browser built on Apple's WebKit, with a Liquid Glass interface, a
 
 **Requirements:** a Mac with Apple Silicon (M1 or later) running **macOS 26** or later. The AI features also need Apple Intelligence turned on.
 
-1. Download **`2d.explofari-0.0.44k-macOS-arm64.zip`** from the [latest release](https://github.com/2d-jack/2d.explofari/releases/latest).
+1. Download **`2d.explofari-0.0.44k-macOS-arm64.zip`** from the [Releases page](https://github.com/2d-jack/2d.explofari/releases).
 2. Double-click the zip to unpack it, and drag **2d.explofari.app** into your **Applications** folder.
 3. Open it. The first time, macOS blocks it (see the next section for why), so continue with one of the two ways below.
 
